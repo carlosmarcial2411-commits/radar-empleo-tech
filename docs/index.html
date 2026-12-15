@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Radar de empleo tech</title>
+<meta name="description" content="Qué tecnologías se piden, cuánto se paga y cuánto trabajo remoto hay en las ofertas tech publicadas en Get on Board. Se actualiza cada semana.">
+<meta property="og:title" content="Radar de empleo tech · Latinoamérica">
+<meta property="og:description" content="Tecnologías más pedidas, sueldos por seniority y trabajo remoto en las ofertas tech de Get on Board. Actualizado cada semana.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10191e);--ink:light-dark(#121212,#e9eef1);--mute:light-dark(#4a5560,#a7b4bd);--red:light-dark(#e3120b,#ff5a4f);--slate:light-dark(#2e6f8e,#7bb6d3);--pane:light-dark(#e3ecf0,#1a2830);--rule:light-dark(#121212,#3a4a54);--track:light-dark(#d5e1e7,#24353f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;font-weight:700;line-height:1.08;margin:0}
+h2{font-size:clamp(26px,3.4vw,38px);margin-bottom:6px}h3{font-size:20px}
+a{color:inherit}p{margin:0 0 10px}
+.band{padding:clamp(28px,5vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.sub{color:var(--mute);max-width:66ch;margin-bottom:22px}
+.note{font-size:13px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav{border-bottom:1px solid var(--rule)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;min-height:60px;padding-inline:max(5vw,16px);max-width:none}
+.tab{background:var(--red);color:#fff;font:700 15px/1 "Source Serif 4",serif;padding:10px 12px;text-decoration:none}
+nav .links{display:flex;flex-wrap:wrap;gap:4px 18px;margin-left:auto}
+nav .links a{text-decoration:none;font-size:15px;font-weight:500;padding:10px 0}
+nav .links a:hover{color:var(--red)}
+</style>
+<nav><div class="wrap">
+  <a class="tab" href="#">Radar de empleo tech</a>
+  <div class="links">
+    <a href="#sueldos">Sueldos</a>
+    <a href="#python">Python</a>
+    <a href="#metodo">Cómo se hace</a>
+    <a href="https://carlosmarcial2411-commits.github.io">Portfolio de Carlos Reta</a>
+  </div>
+</div></nav>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,0.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.hero h1{font-size:clamp(34px,4.6vw,50px)}
+.lead{font-size:clamp(17px,1.6vw,19px);margin:18px 0 22px;max-width:56ch}
+.lead b{color:var(--red)}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:2px solid var(--ink)}
+.figs div{padding:14px 12px 14px 0;border-bottom:1px solid var(--rule)}
+.figs b{display:block;font:700 clamp(26px,3vw,34px)/1.1 "Source Serif 4",serif}
+.figs span{font-size:14px;color:var(--mute)}
+.chart{background:var(--pane);padding:clamp(16px,2.4vw,28px)}
+.chart h3{margin-bottom:4px}
+.bars{display:grid;gap:7px;margin-top:14px}
+.bar{display:grid;grid-template-columns:minmax(0,8.5em) minmax(0,1fr) 4.6em;gap:10px;align-items:center;font-size:14px}
+.bar .n{text-align:right;font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+.bar .t{height:18px;background:var(--track)}
+.bar .t i{display:block;height:100%;background:var(--slate)}
+.bar.hi .t i{background:var(--red)}
+.bar.hi .l{font-weight:700}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="band"><div class="wrap hero">
+  <div>
+    <h1>Qué pide hoy el mercado laboral tech en Latinoamérica</h1>
+    <p class="lead" id="lead">Cargando los datos de esta semana…</p>
+    <div class="figs" id="figs"></div>
+    <p class="note" id="fecha" style="margin-top:12px"></p>
+  </div>
+  <div class="chart">
+    <h3>Las tecnologías más pedidas</h3>
+    <p class="note">Porcentaje de ofertas que la piden. En rojo, Python.</p>
+    <div class="bars" id="tec"></div>
+  </div>
+</div></header>
+
+<style>
+#sueldos{border-top:1px solid var(--rule)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,56px)}
+.rng{display:grid;gap:12px;margin-top:16px}
+.rr{display:grid;grid-template-columns:minmax(0,8.5em) minmax(0,1fr) 6.4em;gap:10px;align-items:center;font-size:14px}
+.rr .t{position:relative;height:26px}
+.rr .t::before{content:"";position:absolute;left:0;right:0;top:12px;height:2px;background:var(--track)}
+.rr .w{position:absolute;top:8px;height:10px;border-left:2px solid var(--slate);border-right:2px solid var(--slate)}
+.rr .w::before{content:"";position:absolute;left:0;right:0;top:4px;height:2px;background:var(--slate)}
+.rr .d{position:absolute;top:6px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--red)}
+.rr .n{text-align:right;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rr .s{font-size:12px;color:var(--mute);display:block}
+.axis{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);margin-left:calc(8.5em + 10px);margin-right:calc(6.4em + 10px)}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="sueldos" class="band"><div class="wrap">
+  <h2>Cuánto se paga</h2>
+  <p class="sub">Sueldo bruto mensual en dólares, tal como lo publican las empresas. El punto es la mediana; la línea va del percentil 25 al 75. Solo se muestran grupos con al menos 8 sueldos publicados.</p>
+  <div class="two">
+    <div><h3>Por seniority</h3><div class="rng" id="sen"></div><div class="axis" id="ax1"></div></div>
+    <div><h3>Por tecnología</h3><div class="rng" id="tecs"></div><div class="axis" id="ax2"></div></div>
+  </div>
+</div></section>
+
+<style>
+#modo{background:var(--pane)}
+.stack{display:flex;height:56px;margin:18px 0 12px;background:var(--track)}
+.stack i{display:flex;align-items:center;justify-content:center;color:#fff;font-style:normal;font-weight:700;font-size:14px;overflow:hidden;border-right:2px solid var(--pane)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+</style>
+<section id="modo" class="band"><div class="wrap two">
+  <div>
+    <h2>Dónde se trabaja</h2>
+    <p class="sub">Modalidad de las ofertas. "Remoto local" pide vivir en un país o región; "Remoto global" acepta postulantes de cualquier lugar.</p>
+    <div class="stack" id="stack"></div>
+    <div class="legend" id="leg"></div>
+  </div>
+  <div>
+    <h2>Quién contrata</h2>
+    <p class="sub">País de la empresa que publica la oferta.</p>
+    <div class="bars" id="paises"></div>
+  </div>
+</div></section>
+
+<style>
+.py{display:grid;grid-template-columns:minmax(0,0.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);align-items:start}
+.big{font:700 clamp(64px,9vw,112px)/0.95 "Source Serif 4",serif;color:var(--red)}
+@media(max-width:860px){.py{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="python" class="band"><div class="wrap py">
+  <div>
+    <h2>Foco en Python</h2>
+    <p class="big" id="pybig"></p>
+    <p id="pytxt"></p>
+  </div>
+  <div class="chart">
+    <h3>Con qué tecnologías viene Python</h3>
+    <p class="note">Porcentaje de las ofertas con Python que también piden cada una.</p>
+    <div class="bars" id="pyacomp"></div>
+  </div>
+</div></section>
+
+<style>
+#evolucion{border-top:1px solid var(--rule)}
+#hist{width:100%;height:240px;display:block}
+.cat{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+.cat div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--track);font-size:15px}
+.cat b{font-variant-numeric:tabular-nums}
+</style>
+<section id="evolucion" class="band"><div class="wrap two">
+  <div>
+    <h2>Semana a semana</h2>
+    <p class="sub">Cada lunes se agrega un punto con el porcentaje de ofertas que pide Python.</p>
+    <svg id="hist" role="img" aria-label="Evolución semanal del porcentaje de ofertas que pide Python"></svg>
+    <p class="note" id="histnote"></p>
+  </div>
+  <div>
+    <h2>Por categoría</h2>
+    <p class="sub">Ofertas por categoría de Get on Board, con su sueldo mediano cuando hay datos suficientes.</p>
+    <div class="cat" id="cats"></div>
+  </div>
+</div></section>
+
+<style>
+#metodo{background:var(--ink);color:var(--bg)}
+#metodo .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+#metodo p,#metodo li{color:inherit;opacity:.88}
+#metodo ul{padding-left:20px;margin:0}
+#metodo a{color:inherit;font-weight:600}
+@media(max-width:860px){#metodo .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="metodo" class="band"><div class="wrap">
+  <div>
+    <h2>Cómo se hace</h2>
+    <p>Un programa en Python consulta cada lunes la API pública de Get on Board, toma todas las ofertas publicadas en siete categorías tecnológicas y calcula estas estadísticas con pandas. Corre solo, con GitHub Actions, y tiene tests automatizados.</p>
+    <p>Solo se publican números agregados: ninguna oferta individual se guarda.</p>
+  </div>
+  <div>
+    <ul>
+      <li>Fuente de los datos: <a href="https://www.getonbrd.com">Get on Board</a>. El análisis es propio; Get on Board no respalda este proyecto.</li>
+      <li>Las ofertas reflejan a las empresas que publican en Get on Board, con mucho peso de Chile; no son todo el mercado.</li>
+      <li>El sueldo de cada oferta es el punto medio del rango publicado.</li>
+      <li>Hecho por <a href="https://carlosmarcial2411-commits.github.io">Carlos Reta</a> · <a href="https://github.com/carlosmarcial2411-commits/radar-empleo-tech">código en GitHub</a></li>
+    </ul>
+  </div>
+</div></section>
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const num = n => Number(n).toLocaleString("es-AR");
+  const usd = n => "USD " + num(n);
+  const pc = n => Number(n).toLocaleString("es-AR", {maximumFractionDigits: 1}) + " %";
+  const PAISES = {CL:"Chile",AR:"Argentina",MX:"México",US:"EE. UU.",CO:"Colombia",PE:"Perú",UY:"Uruguay",BR:"Brasil",ES:"España",EC:"Ecuador",GT:"Guatemala",CA:"Canadá",GB:"Reino Unido",CR:"Costa Rica",PY:"Paraguay",SV:"El Salvador",VE:"Venezuela",DE:"Alemania",PA:"Panamá",BO:"Bolivia"};
+  const COLORES = {"Remoto global":"var(--red)","Remoto local":"#c45a4f","Remoto":"#c45a4f","Híbrido":"var(--slate)","Presencial":"#5b6b75","Sin dato":"#9aa6af"};
+
+  function barras(el, filas, max, resaltar) {
+    el.innerHTML = filas.map(f => `<div class="bar${f.nombre === resaltar ? " hi" : ""}"><span class="l">${esc(f.nombre)}</span><span class="t"><i style="width:${(100 * f.pct / max).toFixed(1)}%"></i></span><span class="n">${pc(f.pct)}</span></div>`).join("");
+  }
+
+  function rangos(el, ax, filas) {
+    const con = filas.filter(f => f.sueldo);
+    if (!con.length) { el.innerHTML = '<p class="note">Todavía no hay sueldos suficientes.</p>'; return; }
+    const max = Math.ceil(Math.max(...con.map(f => f.sueldo.p75)) / 1000) * 1000;
+    const x = v => (100 * v / max).toFixed(1) + "%";
+    el.innerHTML = con.map(f => `<div class="rr"><span>${esc(f.nombre)}<span class="s">${f.sueldo.n} sueldos</span></span><span class="t"><span class="w" style="left:${x(f.sueldo.p25)};width:calc(${x(f.sueldo.p75)} - ${x(f.sueldo.p25)})"></span><span class="d" style="left:${x(f.sueldo.mediana)}"></span></span><span class="n">${usd(f.sueldo.mediana)}</span></div>`).join("");
+    ax.innerHTML = [0, max / 2, max].map(v => `<span>${usd(v)}</span>`).join("");
+  }
+
+  function historial(h) {
+    const svg = $("hist");
+    if (h.length < 2) { svg.style.display = "none"; $("histnote").textContent = "El primer punto es de esta semana; la línea aparece desde el segundo lunes."; return; }
+    const draw = () => {
+      const W = svg.clientWidth, H = 240, p = {l: 44, r: 16, t: 24, b: 28};
+      const xs = i => p.l + i * (W - p.l - p.r) / (h.length - 1);
+      const max = Math.ceil(Math.max(...h.map(f => f.python_pct)) / 10) * 10 || 10;
+      const y = v => H - p.b - v / max * (H - p.t - p.b);
+      const ink = getComputedStyle(document.body).color;
+      const ult = h.at(-1), pts = h.map((f, i) => `${xs(i)},${y(f.python_pct)}`).join(" ");
+      svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+      svg.innerHTML = [0, max / 2, max].map(v => `<line x1="${p.l}" x2="${W - p.r}" y1="${y(v)}" y2="${y(v)}" stroke="${ink}" stroke-opacity="${v ? .12 : .35}"/><text x="${p.l - 8}" y="${y(v) + 4}" text-anchor="end" font-size="12" fill="${ink}" fill-opacity=".7">${v} %</text>`).join("")
+        + `<polyline points="${pts}" fill="none" stroke="var(--red)" stroke-width="3"/>`
+        + h.map((f, i) => `<circle cx="${xs(i)}" cy="${y(f.python_pct)}" r="4" fill="var(--red)"/>`).join("")
+        + `<text x="${xs(h.length - 1)}" y="${y(ult.python_pct) - 12}" text-anchor="end" font-size="13" fill="var(--red)" font-weight="700">Python ${pc(ult.python_pct)}</text>`
+        + `<text x="${p.l}" y="${H - 8}" font-size="12" fill="${ink}" fill-opacity=".7">${esc(h[0].fecha)}</text>`
+        + `<text x="${W - p.r}" y="${H - 8}" text-anchor="end" font-size="12" fill="${ink}" fill-opacity=".7">${esc(ult.fecha)}</text>`;
+      $("histnote").textContent = `Ofertas publicadas: ${num(h[0].total)} el ${h[0].fecha} y ${num(ult.total)} el ${ult.fecha}.`;
+    };
+    const ro = new ResizeObserver(draw); ro.observe(svg);
+  }
+
+  function pintar(r, h) {
+    const py = r.python, sg = r.sueldo_general;
+    $("lead").innerHTML = `En las <b>${num(r.total)}</b> ofertas tech publicadas en Get on Board esta semana, Python aparece en el <b>${pc(py.pct)}</b>, el <b>${pc(r.remoto_pct)}</b> permite trabajar en remoto y el <b>${pc(r.junior_pct)}</b> es para perfiles junior o sin experiencia.`;
+    const figs = [
+      [num(r.total), "ofertas tech publicadas"],
+      [pc(r.remoto_pct), "permiten trabajo remoto"],
+      [sg ? usd(sg.mediana) : "—", "sueldo mediano bruto por mes"],
+      [pc(r.con_sueldo_pct), "publica el sueldo"],
+      [pc(r.junior_pct), "son junior o sin experiencia"],
+      [pc(r.ingles_pct), "pide inglés"],
+    ];
+    $("figs").innerHTML = figs.map(([b, s]) => `<div><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join("");
+    const f = new Date(r.fecha + "T12:00:00");
+    $("fecha").innerHTML = `Actualizado el ${esc(f.toLocaleDateString("es-AR", {day: "numeric", month: "long", year: "numeric"}))}. Fuente: <a href="${esc(r.fuente.url)}">Get on Board</a>; análisis propio.`;
+
+    barras($("tec"), r.tecnologias, Math.max(...r.tecnologias.map(t => t.pct)), "Python");
+    rangos($("sen"), $("ax1"), r.seniority);
+    rangos($("tecs"), $("ax2"), r.tecnologias.filter(t => t.sueldo).sort((a, b) => b.sueldo.mediana - a.sueldo.mediana).slice(0, 8));
+
+    $("stack").innerHTML = r.modalidades.map(m => `<i style="flex:${m.pct};background:${COLORES[m.nombre] || "#9aa6af"}">${m.pct >= 15 ? pc(m.pct) : ""}</i>`).join("");
+    $("leg").innerHTML = r.modalidades.map(m => `<span style="--c:${COLORES[m.nombre] || "#9aa6af"}">${esc(m.nombre)} · ${pc(m.pct)}</span>`).join("");
+    const paises = r.paises_empresa.map(p => ({nombre: PAISES[p.codigo] || p.codigo, pct: p.pct}));
+    barras($("paises"), paises, Math.max(...paises.map(p => p.pct)), "Argentina");
+
+    $("pybig").textContent = pc(py.pct);
+    $("pytxt").textContent = `de las ofertas pide Python: ${num(py.ofertas)} de ${num(r.total)}.` + (py.sueldo ? ` Su sueldo mediano es de ${usd(py.sueldo.mediana)} brutos por mes, sobre ${py.sueldo.n} ofertas con sueldo publicado.` : "");
+    barras($("pyacomp"), py.acompanan, Math.max(...py.acompanan.map(t => t.pct), 1));
+
+    $("cats").innerHTML = r.categorias.map(c => `<div><span>${esc(c.nombre)}</span><b>${num(c.ofertas)} ofertas${c.sueldo ? " · " + usd(c.sueldo.mediana) : ""}</b></div>`).join("");
+    historial(h);
+  }
+
+  Promise.all(["data/resumen.json", "data/historial.json"].map(u => fetch(u, {cache: "no-store"}).then(r => { if (!r.ok) throw new Error(u); return r.json(); })))
+    .then(([r, h]) => pintar(r, h))
+    .catch(() => { $("lead").textContent = "Todavía no hay datos: se generan en la próxima actualización automática."; });
+}
+</script>
+</body>
+</html>
