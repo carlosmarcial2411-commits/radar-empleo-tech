@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
 
@@ -13,6 +14,9 @@ _SENIORITY = {
     "senior": "Senior",
     "expert": "Expert",
 }
+_INGLES = re.compile(r"\b(ingl[eé]s|english)\b", re.IGNORECASE)
+_CAMPOS_TEXTO = ("title", "description", "desirable", "functions")
+
 MODALIDADES = {
     "fully_remote": "Remoto global",
     "remote_local": "Remoto local",
@@ -32,6 +36,7 @@ class Oferta:
     pais_empresa: str | None
     tecnologias: list[str] = field(default_factory=list)
     publicada: str | None = None
+    menciona_ingles: bool = False
 
     @property
     def sueldo(self) -> float | None:
@@ -41,7 +46,8 @@ class Oferta:
 
     @property
     def pide_ingles(self) -> bool:
-        return "English" in self.tecnologias
+        """Lo pide como etiqueta o lo menciona en el título, los requisitos o las funciones."""
+        return self.menciona_ingles or "English" in self.tecnologias
 
 
 def _relacion(atributos: dict, clave: str) -> dict:
@@ -75,4 +81,5 @@ def normalizar(oferta: dict, categoria: str) -> Oferta:
         pais_empresa=empresa.get("country") or None,
         tecnologias=tecnologias,
         publicada=publicada,
+        menciona_ingles=any(_INGLES.search(a.get(c) or "") for c in _CAMPOS_TEXTO),
     )

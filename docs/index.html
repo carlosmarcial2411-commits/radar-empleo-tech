@@ -242,7 +242,7 @@ nav .links a:hover{color:var(--red)}
       [sg ? usd(sg.mediana) : "—", "sueldo mediano bruto por mes"],
       [pc(r.con_sueldo_pct), "publica el sueldo"],
       [pc(r.junior_pct), "son junior o sin experiencia"],
-      [pc(r.ingles_pct), "pide inglés"],
+      [pc(r.ingles_pct), "pide o menciona inglés"],
     ];
     $("figs").innerHTML = figs.map(([b, s]) => `<div><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join("");
     const f = new Date(r.fecha + "T12:00:00");

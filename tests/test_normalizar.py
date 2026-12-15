@@ -30,3 +30,18 @@ def test_tolera_datos_faltantes():
     assert o.modalidad == "Remoto"
     assert o.pais_empresa is None
     assert o.tecnologias == []
+
+
+def test_detecta_ingles_en_el_texto_de_la_oferta():
+    crudo = oferta_api("a", tags=("Python",))
+    assert not normalizar(crudo, "x").pide_ingles
+    crudo["attributes"]["description"] = "<li>Nivel de Inglés B2 para reuniones</li>"
+    assert normalizar(crudo, "x").pide_ingles
+    crudo["attributes"]["description"] = "<li>Advanced English required</li>"
+    assert normalizar(crudo, "x").pide_ingles
+
+
+def test_no_confunde_palabras_parecidas():
+    crudo = oferta_api("a")
+    crudo["attributes"]["description"] = "Trabajarás con Englishtown y el equipo inglesito"
+    assert not normalizar(crudo, "x").pide_ingles
